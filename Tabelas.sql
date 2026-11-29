@@ -22,3 +22,14 @@ CREATE TABLE Filmes (
     FOREIGN KEY (id_genero)
     REFERENCES Generos(id_genero)
 );
+
+-- Tabela de favoritos
+CREATE TABLE Favoritos (
+    id_favorito INT IDENTITY(1,1) PRIMARY KEY,
+    id_filme INT NOT NULL,
+
+    FOREIGN KEY (id_filme)
+    REFERENCES Filmes(id_filme),
+
+    UNIQUE (id_filme)
+);
