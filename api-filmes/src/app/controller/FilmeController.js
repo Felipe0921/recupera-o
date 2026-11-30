@@ -12,16 +12,16 @@ class FilmeController {
 
             res.json(resultado);
         } catch (erro) {
-            res.status(500).json({ erro: erro });
+            res.status(500).json({ erro: erro.message });
         }
     }
 
     inserirFilme = async (req, res) => {
         try {
-            await this._filmeCRUD.inserirFilme(req.body);
+            await this._filmeCRUD.insereFilmes(req.body);
             res.status(201).json({ mensagem: "Filme inserido com sucesso" });
         } catch (erro) {
-            res.status(500).json({ erro: erro });
+            res.status(500).json({ erro: erro.message });
         }
     }
 
@@ -30,7 +30,7 @@ class FilmeController {
             await this._filmeCRUD.atualizaFilme(req.params.id_filme, req.body);
             res.json({ mensagem: "Filme atualizado com sucesso" });
         } catch (erro) {
-            res.status(500).json({ erro: erro });
+            res.status(500).json({ erro: erro.message });
         }
     }
 
@@ -39,7 +39,7 @@ class FilmeController {
             await this._filmeCRUD.excluirFilme(req.params.id_filme);
             res.json({ mensagem: "Filme excluído com sucesso" });
         } catch (erro) {
-            res.status(500).json({ erro: erro });
+            res.status(500).json({ erro: erro.message });
         }
     }
 }

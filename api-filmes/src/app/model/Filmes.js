@@ -85,7 +85,7 @@ class FilmeCRUD {
             })
         })
     }
-
+    
     atualizaFilme(id_filme, filme)
     {
         return new Promise((resolve, reject) => {
