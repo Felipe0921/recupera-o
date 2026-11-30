@@ -1,4 +1,4 @@
-const FavoritosCRUD = require('../model/FavoritosCRUD');
+const FavoritosCRUD = require('../model/Favoritos');
 
 class FavoritosController {
     constructor(db) {

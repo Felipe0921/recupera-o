@@ -1,8 +1,8 @@
 const express = require('express');
 
 const FilmeController = require('../controller/FilmeController');
-const FavoritosController = require('../controller/FavoritosController');
-const GeneroController = require('../controller/GeneroController');
+const FavoritosController = require('../controller/FavoritoController');
+const GeneroController = require('../controller/GenerosController');
 
 module.exports = (db) => {
 

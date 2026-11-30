@@ -1,4 +1,4 @@
-const FilmeCRUD = require('../model/FilmeCRUD');
+const FilmeCRUD = require('../model/Filmes');
 
 class FilmeController {
     constructor(db) {

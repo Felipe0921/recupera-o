@@ -1,4 +1,4 @@
-const GeneroCRUD = require('../model/GeneroCRUD');
+const GeneroCRUD = require('../model/Generos');
 
 class GeneroController {
     constructor(db) {

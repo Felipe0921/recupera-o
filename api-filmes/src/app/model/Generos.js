@@ -1,6 +1,6 @@
 class GeneroCRUD {
     constructor(db) {
-        this_db = db
+        this._db = db
     }
 
     gerarListagemDeGeneros()

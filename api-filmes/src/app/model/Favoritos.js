@@ -1,7 +1,7 @@
 class FavoritoCRUD 
 {
     constructor(db) {
-        this_db = db;
+        this._db = db;
     }
 
     gerarListagemDeFavoritos()
