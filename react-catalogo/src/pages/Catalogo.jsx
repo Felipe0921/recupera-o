@@ -4,6 +4,9 @@ import CardFilmes from "../components/CardFilmes";
 export default function Catalogo ()
 {
     const [filmes, setFilmes] = useState([])
+    const [titulo, setTitulo] = useState("");
+    const [genero, setGenero] = useState("todos");
+    const [ano, setAno] = useState("");
 
     function favoritarFilme(filme) {
         const favoritosSalvos = JSON.parse(localStorage.getItem("favoritos")) || [];
@@ -20,11 +23,19 @@ export default function Catalogo ()
     }
 
     useEffect(() => {
-    fetch("http://localhost:3001/filmes")
+
+    let url = "http://localhost:3001/filmes?";
+
+    url += "titulo=" + titulo;
+    url += "&genero=" + genero;
+    url += "&ano=" + ano;
+
+    fetch(url)
         .then(resposta => resposta.json())
         .then(dados => setFilmes(dados.recordset))
         .catch(erro => console.log("Erro:", erro));
-    }, []);
+
+    }, [titulo, genero, ano]);
 
 
     return (        
@@ -33,21 +44,21 @@ export default function Catalogo ()
                  Catalogo de filmes
             </h1>
 
-            <input type="text" placeholder="qual o filme de hoje..."/>
+            <input type="text" placeholder="Qual o filme de hoje..." value={titulo} onChange={(e) => setTitulo(e.target.value)} />
 
-            <select>
-                <option value="todos">Todos</option>
-                <option value="comedia">Comédia</option>
-                <option value="terror">Terror</option>
-                <option value="suspence">Suspence</option>
-                <option value="aventura">Aventura</option>
-                <option value="animacao">Animação</option>
-                <option value="ficcao cientifica">Ficção Científica</option>
-                <option value="acao">Ação</option>
-                <option value="drama">Drama</option>
+            <select value={genero}onChange={(e) => setGenero(e.target.value)}>
+                <option value="/">Todos</option>
+                <option value="1">Ação</option>
+                <option value="7">Animação</option>
+                <option value="2">Aventura</option>
+                <option value="3">Comédia</option>
+                <option value="4">Drama</option>
+                <option value="6">Ficção Científica</option>
+                <option value="8">Suspense</option>
+                <option value="5">Terror</option>
             </select>
 
-            <input type="number" placeholder="qual o ano..."/>
+            <input type="number" placeholder="Qual o ano..." value={ano} onChange={(e) => setAno(e.target.value)} />
 
             <section>
                 <h2>Filmes disponiveis</h2>
