@@ -4,10 +4,10 @@ export default function Navbar ()
 {
     return (
         <nav>
-            <Link to="/">Inicio</Link>
-            <Link to="/filmes">Filmes</Link>
-            <Link to="/favoritos">Favoritos</Link>
-            <Link to="/sobre">Sobre mim</Link>
+            <Link to="/">  Inicio<br></br> </Link>
+            <Link to="/catalogo">  Catalogo<br></br>  </Link>
+            <Link to="/favoritos">  Favoritos<br></br>  </Link>
+            <Link to="/sobre">  Sobre mim  </Link>
         </nav>
     )
 }

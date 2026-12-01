@@ -64,7 +64,7 @@ class FilmeCRUD {
             sql += "ON f.id_genero = g.id_genero ";
             sql += "WHERE 1 = 1 ";
 
-            if (filtros.genero) {
+            if (filtros.genero && filtros.genero !== "todos") {
                 sql += "AND f.id_genero = " + filtros.genero;
             }
 

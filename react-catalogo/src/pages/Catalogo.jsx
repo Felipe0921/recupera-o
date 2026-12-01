@@ -7,36 +7,65 @@ export default function Catalogo ()
     const [titulo, setTitulo] = useState("");
     const [genero, setGenero] = useState("todos");
     const [ano, setAno] = useState("");
+    const [favoritos, setFavoritos] = useState(
+    () => JSON.parse(localStorage.getItem("favoritos")) || []
+);
 
     function favoritarFilme(filme) {
-        const favoritosSalvos = JSON.parse(localStorage.getItem("favoritos")) || [];
 
-        const jaExiste = favoritosSalvos.some(
+        const jaExiste = favoritos.some(
             favorito => favorito.id_filme === filme.id_filme
         );
 
-        if (!jaExiste) {
-            favoritosSalvos.push(filme);
+        let novosFavoritos;
 
-            localStorage.setItem("favoritos", JSON.stringify(favoritosSalvos));
+        if (jaExiste) {
+            novosFavoritos = favoritos.filter(
+                favorito => favorito.id_filme !== filme.id_filme
+            );
+        } else {
+            novosFavoritos = [...favoritos, filme];
         }
+
+        setFavoritos(novosFavoritos);
+
+        localStorage.setItem("favoritos", JSON.stringify(novosFavoritos));
     }
 
     useEffect(() => {
 
     let url = "http://localhost:3001/filmes?";
 
-    url += "titulo=" + titulo;
-    url += "&genero=" + genero;
+    url += "titulo=" + encodeURIComponent(titulo);
+
+    if (genero !== "todos") {
+        url += "&genero=" + genero;
+    }
+
     url += "&ano=" + ano;
 
-    fetch(url)
+
+    console.log(url)
+
+    /*fetch(url)
         .then(resposta => resposta.json())
         .then(dados => setFilmes(dados.recordset))
         .catch(erro => console.log("Erro:", erro));
 
     }, [titulo, genero, ano]);
+    */
 
+    fetch(url)
+    .then(resposta => {
+        if (!resposta.ok) {
+            throw new Error("Erro ao buscar filmes");
+        }
+
+        return resposta.json();
+    })
+    .then(dados => setFilmes(dados.recordset))
+    .catch(erro => console.log("Erro:", erro));
+    }, [titulo,genero,ano])   
 
     return (        
         <main>
@@ -47,7 +76,7 @@ export default function Catalogo ()
             <input type="text" placeholder="Qual o filme de hoje..." value={titulo} onChange={(e) => setTitulo(e.target.value)} />
 
             <select value={genero}onChange={(e) => setGenero(e.target.value)}>
-                <option value="/">Todos</option>
+                <option value="todos">Todos</option>
                 <option value="1">Ação</option>
                 <option value="7">Animação</option>
                 <option value="2">Aventura</option>
@@ -74,6 +103,9 @@ export default function Catalogo ()
                     genero={filme.genero}
                     sinopse={filme.sinopse}
                     onFavoritar={favoritarFilme}
+                    ehFavorito={favoritos.some(
+                    favorito => favorito.id_filme === filme.id_filme
+                    )}
                     />
                     ))}
                 </div>

@@ -18,11 +18,6 @@ export default function App()
 {
   return (
   <BrowserRouter>
-    <nav>
-      <Link to= "/Catalogo">Catalogo</Link>
-      <Link to= "/Favoritos">Filmes Favoritos</Link>
-      <Link to= "/Sobre">Sobre mim</Link>  
-    </nav>
     <Navbar/>
     <Routes>
       <Route path="/" element={<Inicio />} />
