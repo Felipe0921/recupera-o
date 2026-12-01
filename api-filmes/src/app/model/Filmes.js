@@ -6,7 +6,19 @@ class FilmeCRUD {
     gerarListagemDeFilmes()
     {
         return new Promise((resolve, reject) => {
-            var sql = "SELECT * FROM dbo.Filmes ORDER BY id_filme";
+            var sql = "SELECT ";
+            sql += "f.id_filme, ";
+            sql += "f.titulo, ";
+            sql += "f.ano, ";
+            sql += "f.id_genero, ";
+            sql += "g.nome AS genero, ";
+            sql += "f.sinopse, ";
+            sql += "f.poster ";
+            sql += "FROM dbo.Filmes f ";
+            sql += "INNER JOIN dbo.Generos g ";
+            sql += "ON f.id_genero = g.id_genero ";
+            sql += "ORDER BY f.id_filme";
+            
             this._db.query(sql, function(erro, recordset)
             {
                 if (erro) {
@@ -39,18 +51,29 @@ class FilmeCRUD {
     {
         return new Promise((resolve, reject) => {
 
-            var sql = "SELECT * FROM dbo.FILMES WHERE 1 = 1";
+            var sql = "SELECT ";
+            sql += "f.id_filme, ";
+            sql += "f.titulo, ";
+            sql += "f.ano, ";
+            sql += "f.id_genero, ";
+            sql += "g.nome AS genero, ";
+            sql += "f.sinopse, ";
+            sql += "f.poster ";
+            sql += "FROM dbo.Filmes f ";
+            sql += "INNER JOIN dbo.Generos g ";
+            sql += "ON f.id_genero = g.id_genero ";
+            sql += "WHERE 1 = 1 ";
 
             if (filtros.genero) {
-                ql += " AND id_genero = " + filtros.genero;
+                sql += "AND f.id_genero = " + filtros.genero;
             }
 
             if (filtros.ano) {
-                sql += " AND ano = " + filtros.ano;
+                sql += " AND f.ano = " + filtros.ano;
             }
 
             if (filtros.titulo) {
-                sql += " AND titulo LIKE '%" + filtros.titulo + "%'";
+                sql += " AND f.titulo LIKE '%" + filtros.titulo + "%'";
             }
 
             this._db.query(sql, function(erro, recordset) {
@@ -85,7 +108,7 @@ class FilmeCRUD {
             })
         })
     }
-    
+
     atualizaFilme(id_filme, filme)
     {
         return new Promise((resolve, reject) => {

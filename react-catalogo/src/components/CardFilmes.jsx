@@ -1,4 +1,4 @@
-export default function CardFilme ({poster, titulo, ano, genero, sinopse })
+export default function CardFilme ({filme, poster, titulo, ano, genero, sinopse, onFavoritar})
 {
     return (
         <div>
@@ -7,6 +7,8 @@ export default function CardFilme ({poster, titulo, ano, genero, sinopse })
             <p>{ano}</p>
             <p>{genero}</p>
             <p>{sinopse}</p>
+
+            <button onClick={() => onFavoritar(filme)}>Favoritar</button>
         </div>
     )
 }

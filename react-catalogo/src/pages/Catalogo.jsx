@@ -1,8 +1,33 @@
-import CardFilme from "./components/CardFilme";
+import {useState, useEffect} from "react"
+import CardFilmes from "../components/CardFilmes";
 
 export default function Catalogo ()
 {
-    return (
+    const [filmes, setFilmes] = useState([])
+
+    function favoritarFilme(filme) {
+        const favoritosSalvos = JSON.parse(localStorage.getItem("favoritos")) || [];
+
+        const jaExiste = favoritosSalvos.some(
+            favorito => favorito.id_filme === filme.id_filme
+        );
+
+        if (!jaExiste) {
+            favoritosSalvos.push(filme);
+
+            localStorage.setItem("favoritos", JSON.stringify(favoritosSalvos));
+        }
+    }
+
+    useEffect(() => {
+    fetch("http://localhost:3001/filmes")
+        .then(resposta => resposta.json())
+        .then(dados => setFilmes(dados.recordset))
+        .catch(erro => console.log("Erro:", erro));
+    }, []);
+
+
+    return (        
         <main>
             <h1>
                  Catalogo de filmes
@@ -28,7 +53,18 @@ export default function Catalogo ()
                 <h2>Filmes disponiveis</h2>
 
                 <div>
-                    /*mais tarde*/
+                    {filmes.map(filme => (
+                    <CardFilmes
+                    key={filme.id_filme}
+                    filme={filme}
+                    poster={filme.poster}
+                    titulo={filme.titulo}
+                    ano={filme.ano}
+                    genero={filme.genero}
+                    sinopse={filme.sinopse}
+                    onFavoritar={favoritarFilme}
+                    />
+                    ))}
                 </div>
             </section>
         </main>
